@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🥤 ChocoChill Store Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background: linear-gradient(135deg, #6a11cb, #2575fc); min-height: 100vh; padding: 20px; color: #333; }
+    .container { max-width: 900px; margin: auto; background: rgba(255, 255, 255, 0.9); padding: 20px; border-radius: 18px; backdrop-filter: blur(4px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25); }
+    header { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 30px; }
+    .logo { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; color: #4a148c;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
+    header h1 { font-size: 1.9rem; color: #4a148c; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .card { background: white; padding: 20px; margin-top: 20px; border-radius: 14px; box-shadow: 0 3px 12px rgba(0,0,0,0.15); }
+    .title { font-size: 1.3rem; font-weight: bold; margin-bottom: 12px; color: #311b92; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
+    .stat-box { background: #f3e5f5; text-align: center; padding: 15px; border-radius: 12px; }
+    .stat-value { font-size: 1.7rem; font-weight: bold; color: #4a148c; }
+    .btn { background: #6a1b9a; padding: 10px 16px; border: none; border-radius: 8px; color: white; cursor: pointer; margin-top: 15px; font-weight: bold; }
+    .btn:hover { background: #4a148c; }
+    .menu-item { padding: 10px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; }
+    footer { margin-top: 25px; text-align: center; font-size: 0.85rem; color: #4a148c; }
+  </style>
+</head>
+<body>
+  <div class="container"><header>
+  <div class="logo">BS</div>
+  <h1>ChocoChill - Dashboard Penjualan</h1>
+</header>
+
+<div class="card">
+  <div class="title">📊 Statistik Hari Ini</div>
+  <div class="stats">
+    <div class="stat-box"><div>Total Penjualan</div><div class="stat-value" id="salesValue">52</div></div>
+    <div class="stat-box"><div>Pendapatan</div><div class="stat-value" id="incomeValue">Rp 780.000</div></div>
+    <div class="stat-box"><div>Menu Terlaris</div><div class="stat-value" id="bestValue">Choco Oreo</div></div>
+    <div class="stat-box"><div>Stok Es Batu</div><div class="stat-value" id="stockValue">85%</div></div>
+  </div>
+  <button class="btn" onclick="updateStats()">🔄 Perbarui Data</button>
+</div>
+
+<div class="card">
+  <div class="title">🥤 Daftar Menu Minuman</div>
+  <div class="menu-item"><span>Choco Original</span><strong>Rp 15.000</strong></div>
+  <div class="menu-item"><span>Choco Oreo</span><strong>Rp 18.000</strong></div>
+  <div class="menu-item"><span>Matcha Latte</span><strong>Rp 17.000</strong></div>
+  <div class="menu-item"><span>Taro Fresh Milk</span><strong>Rp 17.000</strong></div>
+</div>
+
+<div class="card">
+  <div class="title">🔧 Simulasi Kenaikan Penjualan</div>
+  <p>Geser slider untuk mensimulasikan kenaikan penjualan:</p>
+  <input type="range" id="saleSlider" min="0" max="100" value="52" style="width: 100%; margin-top: 12px;">
+  <p style="margin-top: 10px;">Total Penjualan Simulasi: <strong id="simSale">52</strong> cup</p>
+</div>
+
+<footer>© 2025 ChocoChill Dashboard | Sistem Simulasi Penjualan</footer>
+
+  </div>  <script>
+    function updateStats() {
+      const sales = Math.floor(Math.random() * 80) + 20;
+      const income = sales * 15000;
+      const stock = Math.floor(Math.random() * 40) + 60;
+      const menu = ["Choco Oreo", "Choco Original", "Matcha Latte", "Taro Milk", "Red Velvet", "Caramel Latte"];
+      const bestMenu = menu[Math.floor(Math.random() * menu.length)];
+      document.getElementById("salesValue").textContent = sales;
+      document.getElementById("incomeValue").textContent = "Rp " + income.toLocaleString("id-ID");
+      document.getElementById("stockValue").textContent = stock + "%";
+      document.getElementById("bestValue").textContent = bestMenu;
+    }
+
+    const slider = document.getElementById("saleSlider");
+    const simSale = document.getElementById("simSale");
+    slider.addEventListener("input", function () { simSale.textContent = slider.value; });
+  </script></body>
+</html>
